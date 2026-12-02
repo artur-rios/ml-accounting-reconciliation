@@ -1,0 +1,19 @@
+# The build context of the site image (Dockerfile) is the repository's root, but the image needs only the site's
+# package and what its generator reads: the documents of docs/, and data/results/, whose figures the pages show and
+# whose files they link to (site/scripts/sync-docs.mjs fails on a linked file that is missing). Everything else stays
+# out, above all the trained models under data/results (gitignored, but present in a working copy, and most of its
+# weight) and the virtual environment.
+*
+!site/
+!docs/
+!data/results/
+docs/academic-standards
+data/results/**/models
+**/*.joblib
+# What npm ci and the build make inside site/.
+site/node_modules
+site/dist
+site/.astro
+site/src/content/docs
+site/src/assets/generated
+site/public/files

@@ -1,0 +1,63 @@
+---
+title: Accounting reconciliation with machine learning
+description: MBA thesis in Software Engineering (USP/ESALQ) — the project, its results and the study material for the defense.
+template: splash
+hero:
+  tagline: Which algorithm best automates the reconciliation of payments against invoices, and how much of the performance comes from the algorithm rather than from how the data is represented?
+  actions:
+    - text: Study the questions
+      link: /en/study/questions/
+      icon: right-arrow
+    - text: See the results
+      link: /en/project/results/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## The answer in three sentences
+
+<CardGrid>
+  <Card title="Which algorithm?" icon="star">
+    **Random Forest**, with an independent label and a control-driven criterion, by a narrow margin: **82.2%**
+    exception recall, against 80.0% for the SVM and 77.0% for Logistic Regression.
+  </Card>
+  <Card title="Algorithm or representation?" icon="puzzle">
+    **Representation.** How the data was encoded and where the label came from weighed more. In experiment 1,
+    the whole gap between the algorithms came from the 9999 sentinel value.
+  </Card>
+  <Card title="Was the hypothesis confirmed?" icon="approve-check">
+    **In part.** Where the rule was known, ML only reproduced it. Where the evidence was ambiguous, it automated
+    the triage, but it was not compared against a rule-based solution.
+  </Card>
+  <Card title="The error that matters" icon="warning">
+    A divergence that is approved automatically is silenced for good. That is why the right metric is the
+    **exception-class recall** under a minimum precision of 0.90.
+  </Card>
+</CardGrid>
+
+## Study
+
+Use the **search** at the top of the page (or <kbd>Ctrl</kbd> + <kbd>K</kbd>) to find a subject: it takes you
+straight to the section of the question or concept.
+
+<CardGrid>
+  <LinkCard title="Questions and answers" description="About 70 questions the committee is likely to ask, each with a short answer, supporting arguments and where the evidence is." href="/en/study/questions/" />
+  <LinkCard title="Concepts to study" description="Every concept, acronym and term of the work, explained with examples from the project itself." href="/en/study/concepts/" />
+  <LinkCard title="Quick reference" description="Acronyms, numbers, tables and alerts to check during the presentation." href="/en/study/quick-reference/" />
+  <LinkCard title="Presentation script" description="What is said at the defense, slide by slide." href="/en/study/script/" />
+</CardGrid>
+
+## The project
+
+<CardGrid>
+  <LinkCard title="Overview" description="The problem, the question, the hypothesis and how the work was built in three experiments." href="/en/project/overview/" />
+  <LinkCard title="Results" description="The tables and charts of the three experiments, with the statistics of the comparison." href="/en/project/results/" />
+  <LinkCard title="Monograph" description="The full text of the thesis, in English translation." href="/en/monograph/" />
+</CardGrid>
+
+## Files
+
+- [Presentation slides (PDF, in Portuguese)](/files/apresentacao.pdf)
+- [Original monograph (PDF, in Portuguese)](/files/tcc.pdf)
+- [Source code on GitHub](https://github.com/artur-rios/ml-accounting-reconciliation)

@@ -1,0 +1,9 @@
+# Installed by npm ci.
+/node_modules/
+# Astro's output and its type cache.
+/dist/
+/.astro/
+# Written by scripts/sync-docs.mjs from docs/ on every build: the documents there are the source.
+/src/content/docs/
+/src/assets/generated/
+/public/files/

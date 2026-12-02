@@ -1,0 +1,16 @@
+/* Read on a phone: wide tables scroll inside their own box instead of widening the page, and the numbers of a
+   table line up. */
+.sl-markdown-content table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.sl-markdown-content td {
+  font-variant-numeric: tabular-nums;
+}
+/* The figures of the results: never wider than the text column, on a white card so the charts' white
+   backgrounds read the same in the dark theme. */
+.sl-markdown-content img {
+  border-radius: 0.5rem;
+  background: #fff;
+}

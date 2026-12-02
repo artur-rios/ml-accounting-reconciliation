@@ -1,0 +1,63 @@
+---
+title: Conciliação contábil com aprendizado de máquina
+description: TCC do MBA em Engenharia de Software (USP/ESALQ) — apresentação do projeto, resultados e material de estudo para a defesa.
+template: splash
+hero:
+  tagline: Qual algoritmo melhor automatiza a conciliação entre pagamentos e notas fiscais, e quanto do desempenho vem do algoritmo ou da representação dos dados?
+  actions:
+    - text: Estudar as perguntas
+      link: /pt-br/study/questions/
+      icon: right-arrow
+    - text: Ver os resultados
+      link: /pt-br/project/results/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## A resposta em três frases
+
+<CardGrid>
+  <Card title="Qual algoritmo?" icon="star">
+    **Random Forest**, com rótulo independente e critério de controle, por margem estreita: **82,2%** de recall
+    de exceção, contra 80,0% do SVM e 77,0% da Regressão Logística.
+  </Card>
+  <Card title="Algoritmo ou representação?" icon="puzzle">
+    **A representação** dos dados e a origem do rótulo pesaram mais. No experimento 1, toda a diferença entre os
+    algoritmos vinha do valor-sentinela 9999.
+  </Card>
+  <Card title="A hipótese se confirmou?" icon="approve-check">
+    **Em parte.** Com regra conhecida, o ML só a reproduziu. Com evidência ambígua, automatizou a triagem, mas
+    não foi comparado com uma solução por regras.
+  </Card>
+  <Card title="O erro que importa" icon="warning">
+    Uma divergência aprovada automaticamente é silenciada para sempre. Por isso a métrica certa é o **recall da
+    classe de exceção** sob precisão mínima de 0,90.
+  </Card>
+</CardGrid>
+
+## Estudar
+
+Use a **busca** no topo da página (ou <kbd>Ctrl</kbd> + <kbd>K</kbd>) para achar um assunto: ela leva direto à
+seção da pergunta ou do conceito.
+
+<CardGrid>
+  <LinkCard title="Perguntas e respostas" description="Cerca de 70 perguntas prováveis da banca, com resposta curta, argumentos e onde está a evidência." href="/pt-br/study/questions/" />
+  <LinkCard title="Conceitos para estudar" description="Cada conceito, sigla e termo do trabalho, explicado com exemplos tirados do próprio projeto." href="/pt-br/study/concepts/" />
+  <LinkCard title="Consulta rápida" description="Siglas, números, tabelas e alertas para consultar durante a apresentação." href="/pt-br/study/quick-reference/" />
+  <LinkCard title="Roteiro da apresentação" description="O texto falado na defesa, slide a slide." href="/pt-br/study/script/" />
+</CardGrid>
+
+## O projeto
+
+<CardGrid>
+  <LinkCard title="Visão geral" description="O problema, a pergunta, a hipótese e como o trabalho foi construído em três experimentos." href="/pt-br/project/overview/" />
+  <LinkCard title="Resultados" description="As tabelas e os gráficos dos três experimentos, com a estatística da comparação." href="/pt-br/project/results/" />
+  <LinkCard title="Monografia" description="O texto completo do TCC." href="/pt-br/monograph/" />
+</CardGrid>
+
+## Arquivos
+
+- [Slides da apresentação (PDF)](/files/apresentacao.pdf)
+- [Monografia original (PDF)](/files/tcc.pdf)
+- [Código-fonte no GitHub](https://github.com/artur-rios/ml-accounting-reconciliation)
