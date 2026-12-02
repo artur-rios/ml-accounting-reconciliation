@@ -35,7 +35,7 @@ Random Forest detects 1.44 p.p. more divergences than the SVM and 4.56 p.p. more
 | Monograph — [Português](docs/monography/monografia.md) · [English](docs/monography/monography.md) | The full paper in Markdown. The original [`.docx`](docs/monography/TCC%20-%20Artur%20Rios%20da%20Silva%20Oliveira.docx) and [`.pdf`](docs/monography/TCC%20-%20Artur%20Rios%20da%20Silva%20Oliveira.pdf) remain the reference. |
 | [`docs/discussao-limitacoes-contribuicoes.md`](docs/discussao-limitacoes-contribuicoes.md) | Results, discussion, limitations and reproduction notes, in Portuguese. The most detailed account of every finding. |
 | [`docs/glossary.md`](docs/glossary.md) | Terms used across the code, configuration and write-up — ablation, leakage, sentinel encoding, exception recall, the Brazilian tax withholdings, and others — in English and Portuguese, with references. |
-| [`docs/presentation/`](docs/presentation/) | Defense slide deck (`.pptx`, `.pdf`) and its script, [`roteiro.md`](docs/presentation/roteiro.md). |
+| [`docs/presentation/`](docs/presentation/) | Defense slide deck (`.pptx`, `.pdf`), its script, [`roteiro.md`](docs/presentation/roteiro.md), likely committee questions with prepared answers, [`perguntas-e-respostas.md`](docs/presentation/perguntas-e-respostas.md), and a quick-reference sheet for the defense, [`material-de-apoio.md`](docs/presentation/material-de-apoio.md), all in Portuguese. |
 
 ## Scenarios (experiments 1 and 2)
 
