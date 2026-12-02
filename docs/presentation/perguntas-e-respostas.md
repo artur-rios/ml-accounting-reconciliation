@@ -5,7 +5,8 @@
 > ([`monografia.md`](../monography/monografia.md)), do documento de discussão
 > ([`discussao-limitacoes-contribuicoes.md`](../discussao-limitacoes-contribuicoes.md)) e dos artefatos em
 > `data/results/`. Para consulta rápida durante a apresentação, use o
-> [material de apoio](material-de-apoio.md).
+> [material de apoio](material-de-apoio.md). Todas as siglas e todos os conceitos usados aqui estão
+> explicados na [Parte II do material de apoio](material-de-apoio.md#parte-ii-conceitos-para-estudar).
 
 ## Como usar este documento
 
@@ -473,10 +474,10 @@ dariam p menores, mas não mudariam a magnitude da diferença.
 ### G5. As diferenças são estatisticamente significativas. São relevantes na prática?
 
 **Resposta curta.** Significância não é relevância, e eu reporto as duas coisas. A RF supera o SVM por
-1,44 p.p., o que, numa carteira de 7.500 pagamentos com 30% de exceções, são cerca de 32 divergências a
+1,44 p.p. (diferença mediana entre as sementes), o que, numa carteira de 7.500 pagamentos com 30% de exceções, são cerca de 32 divergências a
 mais detectadas. O teste detecta porque a ordem se repete, não porque a diferença seja grande.
 
-**Se pedirem mais.** Entre o melhor e o pior há 4,56 p.p. Somando os 15.000 pares de teste das 10
+**Se pedirem mais.** Entre o melhor e o pior, a diferença mediana é de 4,56 p.p. (pela diferença das médias, 5,2 p.p., que é o "pouco mais de 5 pontos" do roteiro). Somando os 15.000 pares de teste das 10
 sementes, trocar a RF pela RL silencia 233 divergências a mais e poupa 72 revisões manuais.
 
 ### G6. Dez sementes são dez bases independentes?
@@ -486,7 +487,7 @@ dados com distribuições diferentes. Os testes medem a estabilidade da ordem so
 generalização entre regimes.
 
 **Se pedirem mais.** Para generalização, seria preciso variar o regime, por exemplo varrendo a taxa de
-*hard negatives* (agenda, item 11). Com 4,56 p.p. de diferença máxima, é plausível que a ordem mude em
+*hard negatives* (agenda, item 11). Com pouco mais de 5 p.p. entre o melhor e o pior, é plausível que a ordem mude em
 outro regime.
 
 ### G7. A RF não ganhou só porque operou com precisão mais baixa?
@@ -549,7 +550,7 @@ conclusão: a representação e a origem do rótulo **pesaram mais** que o algor
 **Se pedirem mais.** Mesmo no experimento 3, os maiores efeitos vieram de representação: o atributo
 constante derrubava o SVM para 0,221 de recall, 51,9 p.p. atrás do primeiro colocado; corrigido, ele foi
 para 0,800, a 1,4 p.p. do primeiro.
-Já a diferença entre algoritmos, com a representação correta, é de no máximo 4,56 p.p.
+Já a diferença entre algoritmos, com a representação correta, é de no máximo cerca de 5 p.p. (4,56 p.p. de diferença mediana; 5,2 p.p. pela diferença das médias).
 
 ### H6. Os resultados do experimento 3 estão certos, se os anteriores estavam errados?
 
@@ -565,13 +566,102 @@ Nenhum apareceu como erro, ambos produziam tabelas plausíveis.
 
 ## I. Escolha dos algoritmos e alternativas
 
-### I1. Por que esses três algoritmos?
+### I1. Por que você escolheu esses três algoritmos?
 
-**Resposta curta.** Porque representam três famílias com vieses indutivos diferentes: particionamento
-axial (RF), margem máxima com núcleo (SVM) e fronteira linear interpretável (RL). Comparar famílias
-diferentes é o que torna a pergunta "algoritmo ou representação" interessante.
+**Resposta curta.** Porque cada um representa uma família diferente de classificadores, com uma forma
+própria de traçar a fronteira entre as classes: a Random Forest divide o espaço com cortes em cada
+variável, o SVM busca a fronteira de margem máxima e a Regressão Logística traça uma fronteira linear com
+coeficientes interpretáveis. Comparar famílias diferentes é o que torna a pergunta "algoritmo ou
+representação?" respondível.
 
-### I2. Por que não usou XGBoost, LightGBM ou redes neurais?
+**Se pedirem mais.**
+- **Vieses indutivos diferentes.** *Viés indutivo* é o conjunto de suposições que um algoritmo faz sobre a
+  forma da solução. A RF supõe que a resposta se descreve bem por cortes do tipo "variável > limiar"; o
+  SVM com núcleo RBF supõe que pontos próximos têm a mesma classe e aceita fronteiras curvas; a RL supõe
+  que a fronteira é uma reta (um hiperplano). Se os três chegam a resultados diferentes, dá para
+  perguntar se a causa está no algoritmo ou nos dados.
+- **Reagem de forma diferente à representação.** A RF não depende da escala das variáveis; SVM e RL
+  dependem (por isso usam padronização). Foi exatamente essa diferença que revelou o problema da
+  sentinela 9999: ele derrubou SVM e RL e não afetou a RF.
+- **Cobrem o espectro entre flexibilidade e interpretabilidade.** A RL é a mais transparente (cada
+  coeficiente tem leitura direta), a RF é a mais flexível e o SVM fica no meio. Em conciliação, em que um
+  auditor pode pedir a justificativa de cada exceção, isso pesa na escolha.
+- **São consolidados e adequados ao problema.** Os três são clássicos (Breiman, 2001; Cortes e Vapnik,
+  1995), estão no scikit-learn, funcionam bem em dados tabulares de tamanho moderado (7.500 linhas e 7 a
+  14 variáveis), treinam em segundos e aparecem com frequência na literatura de ML aplicado à
+  contabilidade e à auditoria.
+- **Estavam definidos no projeto de pesquisa.** A escolha foi feita antes dos experimentos, o que evita
+  escolher o algoritmo depois de ver os resultados.
+
+**Onde está:** *Considerações Iniciais*; Tabela 4; Figura 2.
+
+### I2. Explique como cada um desses algoritmos funciona.
+
+**Resposta curta.** A Random Forest treina muitas árvores de decisão, cada uma com uma amostra diferente
+dos dados, e decide por votação. O SVM procura a fronteira que separa as classes com a maior folga
+possível, usando um núcleo para permitir fronteiras curvas. A Regressão Logística soma as variáveis com
+pesos e transforma essa soma numa probabilidade.
+
+**Se pedirem mais.**
+
+**Random Forest (floresta aleatória).**
+- A peça básica é a **árvore de decisão**: uma sequência de perguntas do tipo "Δ dias ≤ 0?". Em cada nó,
+  o algoritmo escolhe a variável e o limiar que melhor separam as classes, medindo isso pela redução de
+  **impureza** (no scikit-learn, o índice de Gini: 0 quando o nó tem uma só classe, maior quando as
+  classes estão misturadas). Ele repete o processo até as folhas ficarem puras ou atingir a profundidade
+  máxima.
+- Uma árvore sozinha decora os dados de treino (sobreajuste). A floresta resolve isso com duas fontes de
+  aleatoriedade: cada árvore é treinada com uma **amostra bootstrap** (sorteio com reposição das linhas)
+  e, em cada nó, só considera um **subconjunto sorteado de variáveis**. As árvores ficam diferentes entre
+  si, e os erros de uma tendem a ser compensados pelas outras.
+- A previsão é a média das probabilidades das árvores (na prática, uma votação).
+- Propriedades que importaram no trabalho: os cortes só dependem da **ordem** dos valores, então a RF não
+  precisa de padronização e não é afetada por valores extremos como a sentinela 9999. E cortes do tipo
+  "variável ≤ limiar" combinados com "e" reproduzem perfeitamente uma regra de dois limiares, que é por
+  isso que ela chegou a 1,0000 no experimento 1.
+- Hiperparâmetros ajustados: número de árvores (100 ou 200) e profundidade máxima (sem limite ou 10).
+
+**SVM (máquina de vetores de suporte).**
+- Em duas classes linearmente separáveis, há infinitas retas que separam os pontos. O SVM escolhe a de
+  **margem máxima**: a que fica o mais longe possível dos pontos mais próximos de cada classe. Esses
+  pontos que "seguram" a fronteira são os **vetores de suporte**.
+- Como dados reais se sobrepõem, usa-se **margem suave**: alguns pontos podem ficar do lado errado, com
+  penalidade. O hiperparâmetro **C** controla essa troca: C grande penaliza muito os erros (margem
+  estreita, risco de sobreajuste); C pequeno tolera mais erros (margem larga, modelo mais simples). Foram
+  testados 0,1, 1 e 10.
+- O **truque do núcleo** permite fronteiras curvas sem calcular explicitamente novas variáveis. O núcleo
+  **RBF** (função de base radial) mede a semelhança entre dois pontos como exp(−γ·distância²): vale 1
+  para pontos idênticos e cai para 0 conforme se afastam. A fronteira resultante se curva em torno dos
+  grupos de pontos.
+- Como tudo depende de **distâncias**, a escala das variáveis importa muito: uma variável medida em
+  milhares domina outra medida em décimos. Por isso o SVM usa padronização, e por isso a sentinela 9999
+  o prejudicou.
+- O SVM não produz probabilidades, apenas um lado da fronteira. Para escolher limiares e traçar curvas
+  precisão-recall, ele foi envolvido num **calibrador** (`CalibratedClassifierCV`), que converte a
+  distância à fronteira em probabilidade.
+
+**Regressão Logística.**
+- Calcula uma soma ponderada das variáveis, z = b₀ + w₁x₁ + w₂x₂ + …, e passa o resultado pela função
+  **sigmoide**, σ(z) = 1 / (1 + e⁻ᶻ), que transforma qualquer número num valor entre 0 e 1,
+  interpretado como probabilidade da classe.
+- A fronteira de decisão (probabilidade = 0,5, ou o limiar escolhido) é onde z é constante, ou seja, uma
+  **reta** em duas variáveis, um plano em três, um hiperplano em mais. Por isso é um modelo **linear**.
+- Os pesos são aprendidos maximizando a verossimilhança, isto é, tornando as probabilidades previstas o
+  mais próximas possível dos rótulos reais. Uma **regularização** penaliza pesos muito grandes para
+  evitar sobreajuste; o hiperparâmetro C é o inverso da força dessa penalidade (C pequeno = mais
+  regularização). Foram testados 0,01, 0,1, 1 e 10.
+- **Interpretabilidade:** cada peso diz quanto a variável empurra a decisão. Com variáveis padronizadas,
+  aumentar uma variável em um desvio-padrão multiplica a chance (*odds*) da classe por e^w.
+- Também usa padronização, porque a regularização compara pesos entre variáveis e só é justa se as
+  variáveis estiverem na mesma escala.
+
+**Detalhe comum aos três:** todos foram treinados com **ponderação de classes** (`class_weight`), que dá
+mais peso aos erros na classe minoritária para compensar o desbalanceamento (≈70% conciliados).
+
+**Onde está:** Tabela 4; Figura 2; Breiman (2001); Cortes e Vapnik (1995). Explicações mais longas na
+[parte de conceitos do material de apoio](material-de-apoio.md#parte-ii-conceitos-para-estudar).
+
+### I3. Por que não usou XGBoost, LightGBM ou redes neurais?
 
 **Resposta curta.** Estavam fora do escopo definido no projeto de pesquisa. O próprio resultado do
 trabalho sugere que trocar de algoritmo teria efeito menor que corrigir a representação.
@@ -580,14 +670,14 @@ trabalho sugere que trocar de algoritmo teria efeito menor que corrigir a repres
 desempenho próximo. Redes neurais em dados tabulares de 7.500 linhas e 14 atributos dificilmente
 superariam árvores, e perderiam interpretabilidade. É uma extensão válida para trabalhos futuros.
 
-### I3. E LLMs ou IA generativa? Não resolveriam a conciliação?
+### I4. E LLMs ou IA generativa? Não resolveriam a conciliação?
 
 **Resposta curta.** Poderiam ajudar na parte textual, como a chave em texto livre do caso Swift ou a
 leitura de documentos em formatos variados do caso B3/CETIP. Mas a decisão de conciliar precisa ser
 auditável e reprodutível, e as lições do trabalho valem igualmente: um LLM avaliado com rótulos gerados
 pela própria regra também só redescobriria a regra.
 
-### I4. As grades de hiperparâmetros não são pequenas demais?
+### I5. As grades de hiperparâmetros não são pequenas demais?
 
 **Resposta curta.** São pequenas, e isso é uma escolha consciente: a grade é a mesma nos três
 experimentos (Figura 2), para isolar o efeito da representação. Uma grade maior poderia reduzir a
@@ -597,7 +687,7 @@ diferença entre os algoritmos, em especial para o SVM, em que só o C foi ajust
 1; 10}; RL com C {0,01; 0,1; 1; 10}. Todos com ponderação de classes. Não registrei isso como limitação
 na monografia; reconheço que é uma limitação válida.
 
-### I5. Por que não usou detecção de anomalias (não supervisionado)?
+### I6. Por que não usou detecção de anomalias (não supervisionado)?
 
 **Resposta curta.** Porque a pergunta era sobre classificação supervisionada. Mas é uma das extensões
 mais promissoras: métodos como *Isolation Forest* não dependem de rótulo e, por isso, são imunes ao
