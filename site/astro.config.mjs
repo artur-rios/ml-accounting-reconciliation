@@ -1,4 +1,4 @@
-// The study and presentation site of the TCC: Astro with the Starlight theme, a static site. Its pages are
+// The presentation site of the TCC: Astro with the Starlight theme, a static site. Its pages are
 // generated from the repository's docs/ by scripts/sync-docs.mjs (`npm run build` runs it first).
 //
 // The address comes from the deploy: the Dockerfile passes PUBLIC_HOST and PUBLIC_PATH, which yggdrasil's
@@ -22,7 +22,7 @@ export default defineConfig({
         en: 'Accounting reconciliation with ML',
       },
       description: 'TCC: representação de dados e desempenho de algoritmos na conciliação contábil automatizada.',
-      // Portuguese first: the defense is held in it. `/` sends a visitor to /pt-br/.
+      // Portuguese first: the defense was held in it. `/` sends a visitor to /pt-br/.
       defaultLocale: 'pt-br',
       locales: {
         'pt-br': { label: 'Português (Brasil)', lang: 'pt-BR' },
@@ -43,8 +43,8 @@ export default defineConfig({
           items: [{ slug: 'project/overview' }, { slug: 'project/results' }],
         },
         {
-          label: 'Estudo',
-          translations: { en: 'Study' },
+          label: 'Aprofundamento',
+          translations: { en: 'In depth' },
           items: [
             { slug: 'study/questions' },
             { slug: 'study/concepts' },

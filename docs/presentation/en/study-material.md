@@ -1,13 +1,13 @@
-# Defense study material
+# Reference material
 
-> Full answers to the committee's questions are in [`questions-and-answers.md`](questions-and-answers.md);
-> the spoken script is in [`script.md`](script.md).
+> The questions about the project, with their full answers, are in
+> [`questions-and-answers.md`](questions-and-answers.md); the text of the presentation is in [`script.md`](script.md).
 >
 > The document has two parts:
 >
-> - **[Part I. Quick reference](#part-i-quick-reference)**: numbers, tables and alerts to consult
->   during the presentation. It starts with an [acronyms table](#0-acronyms-and-abbreviations).
-> - **[Part II. Concepts to study](#part-ii-concepts-to-study)**: an explanation of every concept
+> - **[Part I. Quick reference](#part-i-quick-reference)**: the project in numbers, tables and points of
+>   precision. It starts with an [acronyms table](#0-acronyms-and-abbreviations).
+> - **[Part II. Concepts of the project](#part-ii-concepts-of-the-project)**: an explanation of every concept
 >   used in Part I and in the answers, with examples taken from the project itself. No term in Part I
 >   is left unexplained in Part II.
 
@@ -19,17 +19,16 @@
 1. [The message in three sentences](#1-the-message-in-three-sentences)
 2. [Fact sheet](#2-fact-sheet)
 3. [The three experiments in one table](#3-the-three-experiments-in-one-table)
-4. [Numbers you need to know](#4-numbers-you-need-to-know)
+4. [Key numbers](#4-key-numbers)
 5. [Experiment 3: design in detail](#5-experiment-3-design-in-detail)
 6. [The six silent failure modes](#6-the-six-silent-failure-modes-table-22)
-7. ["High" limitations, with a one-line answer](#7-high-limitations-with-a-one-line-answer)
+7. ["High" limitations, in one line](#7-high-limitations-in-one-line)
 8. [Practical checklist](#8-practical-checklist-appendix-a-summarized)
 9. [Map: slide → evidence](#9-map-slide--evidence-in-the-monograph)
-10. [Watch out: points not to trip over](#10-watch-out-points-not-to-trip-over)
+10. [Points of precision](#10-points-of-precision)
 11. [Key references](#11-key-references-and-what-each-one-supports)
-12. [Bridge phrases](#12-bridge-phrases)
 
-**Part II. Concepts to study**
+**Part II. Concepts of the project**
 
 - [A. Machine learning fundamentals](#a-machine-learning-fundamentals)
 - [B. The three algorithms, in detail](#b-the-three-algorithms-in-detail)
@@ -153,7 +152,7 @@ difference between the amount paid and the invoice amount, in %.
 
 ---
 
-## 4. Numbers you need to know
+## 4. Key numbers
 
 ### Experiment 1 (exact scenario, test set with 1,504 records)
 
@@ -316,9 +315,9 @@ normal-looking numbers.
 
 ---
 
-## 7. "High" limitations, with a one-line answer
+## 7. "High" limitations, in one line
 
-| Limitation | Ready answer |
+| Limitation | In one line |
 | --- | --- |
 | Simulated data | Mechanisms transfer, numbers do not; the next step is a real dataset labeled by an expert. |
 | 1:1 matching | Removed candidate generation; N:M extension with Fellegi-Sunter as the baseline. |
@@ -331,7 +330,7 @@ normal-looking numbers.
 | Guard sees only one failure mode | Each instrument only sees what it was built to see. |
 | Reconciliation as a threshold rule | In practice it involves judgment; the model does triage, it does not replace. |
 
-**Medium and low ones that may come up:** non-temporal validation; scale residue in the payment-term
+**Limitations of medium and low severity:** non-temporal validation; scale residue in the payment-term
 deviation (standard deviation 13.8 in training × 18.5 in testing); TF-IDF refitted on every call;
 threshold selection bias (RF test precision 0.893); 10 seeds ≠ 10 datasets; collinearity (14 columns,
 13 directions); no learning curve.
@@ -378,10 +377,10 @@ threshold selection bias (RF test precision 0.893); 10 seeds ≠ 10 datasets; co
 
 ---
 
-## 10. Watch out: points not to trip over
+## 10. Points of precision
 
 - **"p < 0.001" on slide 14 is the Friedman test** (0.00011). The corrected pairwise p-values are
-  **0.0059**. Do not mix them up.
+  **0.0059**. They are two different values.
 - **0.0059 is the smallest possible value** with 10 seeds: the exact Wilcoxon test has a minimum p of
   2/2¹⁰ ≈ 0.002, which Holm multiplies by 3. In other words, RF won in every seed.
 - **1.44 and 4.56 pp are median differences**, not differences of means. By the means: RF − SVM =
@@ -389,7 +388,7 @@ threshold selection bias (RF test precision 0.893); 10 seeds ≠ 10 datasets; co
   [F9](#f9-effect-size-and-median-difference).
 - **"15,000 payments"** are the test pairs **summed** over the 10 seeds (1,500 per seed), not a single
   batch.
-- **"10 independent datasets"** are 10 samples from the **same** generator. Say "ten independent runs".
+- **"10 independent datasets"** are 10 samples from the **same** generator, that is, ten independent runs.
 - **RF's test precision is 0.893, below the floor.** The floor applies on validation; the explanation is
   the winner's curse, and the fix (`precision_margin`) exists but is turned off.
 - **"SVM pulled ahead" without leakage** holds for the **exact** scenario. In fuzzy, LR (0.6540) was
@@ -397,12 +396,12 @@ threshold selection bias (RF test precision 0.893); 10 seeds ≠ 10 datasets; co
 - **Number of tests:** the monograph says 140; the repository has about 165 after the suite review.
 - **The guard would not have detected the leakage in experiment 1**: the best stumps reach 0.9246 (Δ
   days) and 0.9256 (Δ amount), below 0.95, because the label is a conjunction. This is not in the
-  monograph; the prepared answer is in [M2](questions-and-answers.md#m2-would-your-leak-guard-have-caught-the-leak-in-experiment-1).
+  monograph; it is detailed in [M2](questions-and-answers.md#m2-would-your-leak-guard-have-caught-the-leak-in-experiment-1).
 - **"Positive" changes meaning between the experiments.** In experiment 1, positive = reconciled (FP =
   approved divergence). In experiment 3, the metrics are computed on the **exception class**.
   See [E1](#e1-confusion-matrix).
-- **Do not say that ML "is better than rules".** That was not tested in experiment 3.
-- **"Determines" in the title**: support it with experiment 1/2; for 3, say "weighed more".
+- **The work does not claim that ML "is better than rules".** That was not tested in experiment 3.
+- **"Determines" in the title** rests on experiments 1 and 2; for 3, the wording is "weighed more".
 
 ---
 
@@ -429,27 +428,10 @@ threshold selection bias (RF test precision 0.893); 10 seeds ≠ 10 datasets; co
 
 ---
 
-## 12. Bridge phrases
-
-- **To buy time:** "Good question. Let me separate what the experiment shows from what it does not
-  show." (*"Boa pergunta. Deixe-me separar o que o experimento mostra do que ele não mostra."*)
-- **To acknowledge a limit:** "That was not tested. The experiment that would answer it is…" (*"Isso
-  não foi testado. O experimento que responderia seria…"*)
-- **To bring it back to the thesis:** "And that reinforces the central finding: representation weighed
-  more than the algorithm." (*"E isso reforça o achado central: a representação pesou mais que o
-  algoritmo."*)
-- **To ask for time to check:** "The exact number is in Table N; may I check?" (*"O número exato está
-  na Tabela N; posso conferir?"*)
-- **To close an answer:** "In short: [one sentence with a number]." (*"Em resumo: [uma frase com um
-  número]."*)
-
----
-
-# Part II. Concepts to study
+# Part II. Concepts of the project
 
 > Each concept gives **what it is** and, where it applies, **where it appears in the project**. The
-> numerical examples use the work's actual results, so that studying also serves as a review of the
-> numbers.
+> numerical examples use the work's actual results, so that each concept also revisits the numbers.
 
 ## A. Machine learning fundamentals
 

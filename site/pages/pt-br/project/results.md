@@ -4,7 +4,7 @@ description: Tabelas e gráficos dos três experimentos, com a estatística da c
 ---
 
 Os números abaixo são os da monografia e dos artefatos versionados em `data/results/`. Cada conceito citado
-(F1-macro, ROC-AUC, PR-AUC, Friedman, Holm…) está explicado em [Conceitos para estudar](/pt-br/study/concepts/).
+(F1-macro, ROC-AUC, PR-AUC, Friedman, Holm…) está explicado em [Conceitos do projeto](/pt-br/study/concepts/).
 
 ## Experimento 1: um resultado bom demais
 
