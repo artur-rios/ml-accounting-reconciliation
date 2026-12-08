@@ -1,13 +1,13 @@
-# Material de apoio para a defesa
+# Material de referência
 
-> Respostas completas às perguntas da banca estão em [`perguntas-e-respostas.md`](perguntas-e-respostas.md);
-> o roteiro falado, em [`roteiro.md`](roteiro.md).
+> As perguntas sobre o projeto, com as respostas completas, estão em
+> [`perguntas-e-respostas.md`](perguntas-e-respostas.md); o texto da apresentação, em [`roteiro.md`](roteiro.md).
 >
 > O documento tem duas partes:
 >
-> - **[Parte I. Consulta rápida](#parte-i-consulta-rápida)**: números, tabelas e alertas para consultar
->   durante a apresentação. Começa por uma [tabela de siglas](#0-siglas-e-abreviações).
-> - **[Parte II. Conceitos para estudar](#parte-ii-conceitos-para-estudar)**: explicação de cada conceito
+> - **[Parte I. Consulta rápida](#parte-i-consulta-rápida)**: o projeto em números, tabelas e pontos de
+>   precisão. Começa por uma [tabela de siglas](#0-siglas-e-abreviações).
+> - **[Parte II. Conceitos do projeto](#parte-ii-conceitos-do-projeto)**: explicação de cada conceito
 >   usado na Parte I e nas respostas, com exemplos tirados do próprio projeto. Nenhum termo da Parte I
 >   fica sem explicação na Parte II.
 
@@ -19,17 +19,16 @@
 1. [A mensagem em três frases](#1-a-mensagem-em-três-frases)
 2. [Ficha técnica](#2-ficha-técnica)
 3. [Os três experimentos em uma tabela](#3-os-três-experimentos-em-uma-tabela)
-4. [Números que você precisa saber](#4-números-que-você-precisa-saber)
+4. [Números principais](#4-números-principais)
 5. [Experimento 3: desenho em detalhe](#5-experimento-3-desenho-em-detalhe)
 6. [Os seis modos de falha silenciosa](#6-os-seis-modos-de-falha-silenciosa-tabela-22)
-7. [Limitações "Altas", com resposta de uma linha](#7-limitações-altas-com-resposta-de-uma-linha)
+7. [Limitações "Altas", em uma linha](#7-limitações-altas-em-uma-linha)
 8. [Checklist prático](#8-checklist-prático-apêndice-a-resumido)
 9. [Mapa: slide → evidência](#9-mapa-slide--evidência-na-monografia)
-10. [Atenção: pontos para não tropeçar](#10-atenção-pontos-para-não-tropeçar)
+10. [Pontos de precisão](#10-pontos-de-precisão)
 11. [Referências-chave](#11-referências-chave-e-o-que-cada-uma-sustenta)
-12. [Frases-ponte](#12-frases-ponte)
 
-**Parte II. Conceitos para estudar**
+**Parte II. Conceitos do projeto**
 
 - [A. Fundamentos de aprendizado de máquina](#a-fundamentos-de-aprendizado-de-máquina)
 - [B. Os três algoritmos, em detalhe](#b-os-três-algoritmos-em-detalhe)
@@ -153,7 +152,7 @@ valor pago e valor da nota, em %.
 
 ---
 
-## 4. Números que você precisa saber
+## 4. Números principais
 
 ### Experimento 1 (cenário exact, teste com 1.504 registros)
 
@@ -314,9 +313,9 @@ números de aparência normal.
 
 ---
 
-## 7. Limitações "Altas", com resposta de uma linha
+## 7. Limitações "Altas", em uma linha
 
-| Limitação | Resposta pronta |
+| Limitação | Em uma linha |
 | --- | --- |
 | Dados simulados | Mecanismos transferem, números não; próximo passo é base real rotulada por especialista. |
 | Pareamento 1:1 | Eliminou a geração de candidatos; extensão N:M com Fellegi-Sunter como linha de base. |
@@ -329,7 +328,7 @@ números de aparência normal.
 | Guarda vê só um modo de falha | Cada instrumento só enxerga o que foi construído para ver. |
 | Conciliação como regra de limiar | Na prática envolve julgamento; o modelo faz triagem, não substitui. |
 
-**Médias e baixas que podem surgir:** validação não temporal; resíduo de escala no desvio de prazo
+**Limitações de gravidade média e baixa:** validação não temporal; resíduo de escala no desvio de prazo
 (desvio-padrão 13,8 no treino × 18,5 no teste); TF-IDF reajustado a cada chamada; viés de seleção do
 limiar (precisão da RF no teste 0,893); 10 sementes ≠ 10 conjuntos de dados; colinearidade (14 colunas,
 13 direções); sem curva de aprendizado.
@@ -376,10 +375,10 @@ limiar (precisão da RF no teste 0,893); 10 sementes ≠ 10 conjuntos de dados; 
 
 ---
 
-## 10. Atenção: pontos para não tropeçar
+## 10. Pontos de precisão
 
-- **"p < 0,001" no slide 14 é o Friedman** (0,00011). Os p par a par corrigidos são **0,0059**. Não
-  confunda os dois.
+- **"p < 0,001" no slide 14 é o Friedman** (0,00011). Os p par a par corrigidos são **0,0059**. São
+  dois valores distintos.
 - **0,0059 é o menor valor possível** com 10 sementes: o Wilcoxon exato tem p mínimo de 2/2¹⁰ ≈ 0,002,
   que o Holm multiplica por 3. Ou seja, a RF venceu em todas as sementes.
 - **1,44 e 4,56 p.p. são diferenças medianas**, não diferenças das médias. Pelas médias: RF − SVM =
@@ -387,7 +386,7 @@ limiar (precisão da RF no teste 0,893); 10 sementes ≠ 10 conjuntos de dados; 
   [F9](#f9-tamanho-de-efeito-e-diferença-mediana).
 - **"15.000 pagamentos"** são os pares de teste **somados** nas 10 sementes (1.500 por semente), não um
   único lote.
-- **"10 bases independentes"** são 10 amostras do **mesmo** gerador. Diga "dez execuções independentes".
+- **"10 bases independentes"** são 10 amostras do **mesmo** gerador, ou seja, dez execuções independentes.
 - **Precisão da RF no teste é 0,893, abaixo do piso.** O piso vale na validação; a explicação é a
   maldição do vencedor, e a correção (`precision_margin`) existe mas está desligada.
 - **"O SVM passou à frente" sem vazamento** vale para o cenário **exact**. No fuzzy, a RL (0,6540) ficou
@@ -395,12 +394,12 @@ limiar (precisão da RF no teste 0,893); 10 sementes ≠ 10 conjuntos de dados; 
 - **Número de testes:** a monografia diz 140; o repositório tem cerca de 165 após a revisão da suíte.
 - **O guarda não teria detectado o vazamento do experimento 1**: os melhores tocos ficam em 0,9246 (Δ
   dias) e 0,9256 (Δ valor), abaixo de 0,95, porque o rótulo é uma conjunção. Não está na monografia;
-  resposta preparada em [M2](perguntas-e-respostas.md#m2-seu-guarda-anti-vazamento-teria-detectado-o-vazamento-do-experimento-1).
+  detalhado em [M2](perguntas-e-respostas.md#m2-seu-guarda-anti-vazamento-teria-detectado-o-vazamento-do-experimento-1).
 - **"Positivo" muda de sentido entre os experimentos.** No experimento 1, positivo = conciliado (FP =
   divergência aprovada). No experimento 3, as métricas são calculadas sobre a **classe de exceção**.
   Ver [E1](#e1-matriz-de-confusão).
-- **Não diga que o ML "é melhor que regras".** Isso não foi testado no experimento 3.
-- **"Determina" no título**: sustente-o com o experimento 1/2; para o 3, use "pesou mais".
+- **O trabalho não afirma que o ML "é melhor que regras".** Isso não foi testado no experimento 3.
+- **"Determina" no título** se sustenta nos experimentos 1 e 2; para o 3, a formulação é "pesou mais".
 
 ---
 
@@ -427,22 +426,10 @@ limiar (precisão da RF no teste 0,893); 10 sementes ≠ 10 conjuntos de dados; 
 
 ---
 
-## 12. Frases-ponte
-
-- **Para ganhar tempo:** "Boa pergunta. Deixe-me separar o que o experimento mostra do que ele não
-  mostra."
-- **Para assumir um limite:** "Isso não foi testado. O experimento que responderia seria…"
-- **Para trazer de volta à tese:** "E isso reforça o achado central: a representação pesou mais que o
-  algoritmo."
-- **Para pedir tempo para consultar:** "O número exato está na Tabela N; posso conferir?"
-- **Para encerrar uma resposta:** "Em resumo: [uma frase com um número]."
-
----
-
-# Parte II. Conceitos para estudar
+# Parte II. Conceitos do projeto
 
 > Cada conceito traz **o que é** e, quando se aplica, **onde aparece no projeto**. Os exemplos numéricos
-> usam os resultados reais do trabalho, para que o estudo sirva também de revisão dos números.
+> usam os resultados reais do trabalho, de modo que cada conceito também revisita os números.
 
 ## A. Fundamentos de aprendizado de máquina
 

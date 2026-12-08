@@ -35,8 +35,8 @@ Random Forest detects 1.44 p.p. more divergences than the SVM and 4.56 p.p. more
 | Monograph — [Português](docs/monography/monografia.md) · [English](docs/monography/monography.md) | The full paper in Markdown. The original [`.docx`](docs/monography/TCC%20-%20Artur%20Rios%20da%20Silva%20Oliveira.docx) and [`.pdf`](docs/monography/TCC%20-%20Artur%20Rios%20da%20Silva%20Oliveira.pdf) remain the reference. |
 | [`docs/discussao-limitacoes-contribuicoes.md`](docs/discussao-limitacoes-contribuicoes.md) | Results, discussion, limitations and reproduction notes, in Portuguese. The most detailed account of every finding. |
 | [`docs/glossary.md`](docs/glossary.md) | Terms used across the code, configuration and write-up — ablation, leakage, sentinel encoding, exception recall, the Brazilian tax withholdings, and others — in English and Portuguese, with references. |
-| [`docs/presentation/`](docs/presentation/) | Defense slide deck (`.pptx`, `.pdf`), its script, [`roteiro.md`](docs/presentation/roteiro.md), likely committee questions with prepared answers, [`perguntas-e-respostas.md`](docs/presentation/perguntas-e-respostas.md), and the study material for the defense, [`material-de-apoio.md`](docs/presentation/material-de-apoio.md), in Portuguese, with English translations of the last three in [`en/`](docs/presentation/en/). |
-| [Study site](https://docs.artur-rios.tech/ml-accounting-reconciliation/) | The project, its results and all the study material above as a searchable site, in Portuguese and English. Built from these documents by [`site/`](site/) (Astro with Starlight) and deployed by yggdrasil from `main`; see [Study site](#study-site). |
+| [`docs/presentation/`](docs/presentation/) | Defense slide deck (`.pptx`, `.pdf`), its script, [`roteiro.md`](docs/presentation/roteiro.md), questions about the project with their answers, [`perguntas-e-respostas.md`](docs/presentation/perguntas-e-respostas.md), and the reference material (key numbers and every concept of the work), [`material-de-apoio.md`](docs/presentation/material-de-apoio.md), in Portuguese, with English translations of the last three in [`en/`](docs/presentation/en/). |
+| [Project site](https://docs.artur-rios.tech/ml-accounting-reconciliation/) | The project, its results and all the material above as a searchable site, in Portuguese and English. Built from these documents by [`site/`](site/) (Astro with Starlight) and deployed by yggdrasil from `main`; see [Project site](#project-site). |
 
 ## Scenarios (experiments 1 and 2)
 
@@ -87,22 +87,22 @@ In `fuzzy`, a record is *partially* conciliated when it falls within 4× the dat
 ├── notebooks/                   # Narrative walkthrough of experiment 1 only, in Portuguese
 ├── docs/
 │   ├── monography/              # Monograph (.docx, .pdf, Markdown) and earlier deliverables
-│   ├── presentation/            # Defense slides, script, Q&A and study material (en/: English)
+│   ├── presentation/            # Defense slides, script, Q&A and reference material (en/: English)
 │   ├── academic-standards/      # USP/ESALQ manual and template
 │   ├── superpowers/             # Design specs and implementation plans
 │   ├── discussao-limitacoes-contribuicoes.md
 │   └── glossary.md
-├── site/                        # The study site (Astro + Starlight), generated from docs/
-├── Dockerfile                   # The study site's image, deployed by yggdrasil
+├── site/                        # The project site (Astro + Starlight), generated from docs/
+├── Dockerfile                   # The project site's image, deployed by yggdrasil
 └── tests/                       # ~165 tests, mirroring src/
 ```
 
-## Study site
+## Project site
 
-[`site/`](site/) turns the documents above into a bilingual, searchable site: the monograph, the committee questions,
+[`site/`](site/) turns the documents above into a bilingual, searchable site: the monograph, the questions about the project,
 the concepts, the quick reference and the script, plus hand-written overview and results pages in `site/pages/`.
 `docs/` stays the single source: `site/scripts/sync-docs.mjs` generates the pages from it at every build, splits the
-study material into its two parts, and rewrites links between documents into links between pages. The build fails on
+reference material into its two parts, and rewrites links between documents into links between pages. The build fails on
 any broken link or anchor. It needs Node 22.23 or later:
 
 ```bash

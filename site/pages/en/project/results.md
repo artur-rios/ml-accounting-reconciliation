@@ -4,7 +4,7 @@ description: Tables and charts of the three experiments, with the statistics of 
 ---
 
 The numbers below are those of the monograph and of the versioned artifacts in `data/results/`. Every concept
-mentioned (F1-macro, ROC-AUC, PR-AUC, Friedman, Holm…) is explained in [Concepts to study](/en/study/concepts/).
+mentioned (F1-macro, ROC-AUC, PR-AUC, Friedman, Holm…) is explained in [Concepts of the project](/en/study/concepts/).
 
 ## Experiment 1: a result that was too good
 

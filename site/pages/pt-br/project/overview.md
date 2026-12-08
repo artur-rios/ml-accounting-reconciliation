@@ -66,4 +66,4 @@ Os números de cada um estão em [Resultados](/pt-br/project/results/).
   foi testada.
 
 A lista completa, com a gravidade de cada uma, está na [monografia](/pt-br/monograph/#limitações-do-estudo) e
-na [consulta rápida](/pt-br/study/quick-reference/#7-limitações-altas-com-resposta-de-uma-linha).
+na [consulta rápida](/pt-br/study/quick-reference/#7-limitações-altas-em-uma-linha).
