@@ -1,8 +1,8 @@
 # What Jenkins checks for this repository, read by the pipeline of the yggdrasil installation that runs it (yggdrasil's
 # docs/catalog.md, "Repository pipeline file", has every field). It is data, never code: images (pinned by version and
 # digest, which Renovate keeps up to date), commands and globs. The commands are scripts under ci/ that run from the
-# repository's root, so you can run them on your own machine too. The image of the Python checks is Python 3.14, which
-# the README says produced the versioned results.
+# repository's root, so you can run them on your own machine too. The image of the Python checks is Python 3.15; the
+# versioned results in the README were produced with Python 3.14.
 #
 # The repository backs two catalog entries, one Jenkins job each, and each job runs only its own entry's checks:
 #   - the repositories entry ml-accounting-reconciliation: the research code, the `reconciliacao` package
