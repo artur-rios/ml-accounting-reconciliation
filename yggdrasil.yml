@@ -16,15 +16,15 @@
 
 checks:
   lint: # ruff check over the sources, tests and notebooks, with the rules pyproject.toml selects, pinned in ci/lint.sh
-    image: python:3.14.10-bookworm@sha256:3fe825da0a80fa8e2cd79baadeb76b03c0ddf3d6cdbc8346778a0208b9d6038c
+    image: python:3.15.3-bookworm@sha256:24821a1f4b9c4e486aa3f4229dee2c509587aa71e52141ed8bb7aca96f83ab14
     run: ci/lint.sh
 
   build: # the sdist and wheel (python -m build), then the whole pytest suite against the installed wheel (under a minute)
-    image: python:3.14.10-bookworm@sha256:3fe825da0a80fa8e2cd79baadeb76b03c0ddf3d6cdbc8346778a0208b9d6038c
+    image: python:3.15.3-bookworm@sha256:24821a1f4b9c4e486aa3f4229dee2c509587aa71e52141ed8bb7aca96f83ab14
     run: ci/build.sh
 
   site: # the study site's image (the Dockerfile) can still be built: every page generated from docs/, no broken link
-    image: docker:29.9.3-cli@sha256:2357639ad1ea7d0194134bf3292622fd4e562483966ed674e5d7c945b5f3b28d
+    image: docker:29.10.2-cli@sha256:cc8dfc3346c62e18fef4a763004e6a4a09edbe23c2796b5a531bc416fea27439
     run: sh ci/site.sh
     docker: true # the CI engine's socket: the image is built by it
     # Only what the image is built from; on any other change Jenkins reports the check as skipped, which satisfies it.
